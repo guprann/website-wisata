@@ -1,0 +1,23 @@
+{
+  "name": "website-wisata-indonesia",
+  "version": "1.0.0",
+  "description": "Website Wisata Indonesia dengan RESTful API (Node.js + Express) dan full CRUD",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "wisata",
+    "indonesia",
+    "express",
+    "restful-api",
+    "crud"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

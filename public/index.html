@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisata Nusantara — Jelajahi Keindahan Alam Indonesia</title>
+  <meta name="description" content="Temukan destinasi wisata alam terindah di Indonesia. Gunung, pantai, danau, air terjun, dan banyak lagi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span class="brand-text">Wisata<strong>Nusantara</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#jelajah">Jelajah</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+      <button class="btn btn-primary btn-add" id="btnTambah">
+        <span>＋</span> Tambah Wisata
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="beranda">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-eyebrow">✦ Jelajahi Keindahan Indonesia ✦</p>
+      <h1 class="hero-title">Petualangan Alam<br />Menanti di <span>Nusantara</span></h1>
+      <p class="hero-subtitle">
+        Dari puncak gunung berkabut hingga pantai berpasir putih. Temukan ribuan
+        destinasi wisata alam terbaik di seluruh penjuru Indonesia.
+      </p>
+      <div class="hero-search">
+        <input type="text" id="heroSearch" placeholder="Cari destinasi atau lokasi impianmu..." />
+        <button class="btn btn-primary" id="heroSearchBtn">Cari Sekarang</button>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="stat"><span class="stat-num" data-stat="total">–</span><span class="stat-label">Destinasi</span></div>
+        <div class="stat"><span class="stat-num" data-stat="totalLokasi">–</span><span class="stat-label">Lokasi</span></div>
+        <div class="stat"><span class="stat-num" data-stat="totalKategori">–</span><span class="stat-label">Kategori</span></div>
+        <div class="stat"><span class="stat-num" data-stat="avgRating">–</span><span class="stat-label">Rating Rata²</span></div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,64L60,58.7C120,53,240,43,360,48C480,53,600,75,720,80C840,85,960,75,1080,64C1200,53,1320,43,1380,37.3L1440,32L1440,120L0,120Z"></path></svg>
+    </div>
+  </section>
+
+  <!-- ===== KATEGORI PILL ===== -->
+  <section class="categories" id="jelajah">
+    <div class="container">
+      <div class="section-head">
+        <h2>Jelajahi Berdasarkan Kategori</h2>
+        <p>Pilih tipe petualangan yang paling kamu sukai</p>
+      </div>
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-kategori="">🌏 Semua</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOLBAR FILTER ===== -->
+  <section class="explore container">
+    <div class="toolbar">
+      <div class="toolbar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari nama atau lokasi wisata..." />
+      </div>
+      <div class="toolbar-filters">
+        <select id="lokasiFilter">
+          <option value="">Semua Lokasi</option>
+        </select>
+        <select id="ratingFilter">
+          <option value="">Semua Rating</option>
+          <option value="4.5">⭐ 4.5+</option>
+          <option value="4">⭐ 4.0+</option>
+          <option value="3.5">⭐ 3.5+</option>
+        </select>
+        <select id="sortSelect">
+          <option value="">Urutkan</option>
+          <option value="rating:desc">Rating Tertinggi</option>
+          <option value="rating:asc">Rating Terendah</option>
+          <option value="harga_tiket:asc">Harga Termurah</option>
+          <option value="harga_tiket:desc">Harga Termahal</option>
+          <option value="nama_wisata:asc">Nama A-Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result-meta">
+      <span id="resultCount">Memuat destinasi...</span>
+    </div>
+
+    <!-- ===== GRID CARD ===== -->
+    <div class="card-grid" id="cardGrid"></div>
+
+    <!-- ===== PAGINATION ===== -->
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- ===== TENTANG ===== -->
+  <section class="about" id="tentang">
+    <div class="container about-inner">
+      <div class="about-text">
+        <h2>Tentang WisataNusantara</h2>
+        <p>
+          WisataNusantara adalah platform eksplorasi destinasi wisata alam
+          Indonesia yang ditenagai oleh <strong>RESTful API (Node.js + Express)</strong>.
+          Seluruh data dapat dikelola secara penuh — tambah, ubah, dan hapus —
+          langsung dari antarmuka ini.
+        </p>
+        <ul class="about-features">
+          <li><span>🗺️</span> Ribuan destinasi dari seluruh Indonesia</li>
+          <li><span>⚡</span> Pencarian & filter real-time</li>
+          <li><span>🔄</span> Operasi CRUD lengkap (GET, POST, PUT, PATCH, DELETE)</li>
+          <li><span>🌱</span> Desain bertema alam yang menenangkan</li>
+        </ul>
+      </div>
+      <div class="about-badge">
+        <div class="badge-circle">
+          <span class="badge-emoji">🏔️</span>
+          <span class="badge-text">Explore<br />Nature</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-icon">🌿</span>
+        <span class="brand-text">Wisata<strong>Nusantara</strong></span>
+      </div>
+      <p>© 2026 WisataNusantara — Jelajahi keindahan alam Indonesia.</p>
+      <p class="footer-api">Didukung oleh RESTful API Node.js + Express</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL FORM (Tambah/Edit) ===== -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 id="modalTitle">Tambah Wisata Baru</h3>
+      <form id="wisataForm">
+        <input type="hidden" id="wisataId" />
+        <div class="form-row">
+          <label>Nama Wisata *
+            <input type="text" id="fNama" required placeholder="cth: Pantai Kuta" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Lokasi *
+            <input type="text" id="fLokasi" required placeholder="cth: Kabupaten Badung, Bali" />
+          </label>
+        </div>
+        <div class="form-grid">
+          <label>Harga Tiket (Rp) *
+            <input type="number" id="fHarga" required min="0" placeholder="35000" />
+          </label>
+          <label>Rating (0-5) *
+            <input type="number" id="fRating" required min="0" max="5" step="0.1" placeholder="4.5" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Kategori *
+            <select id="fKategori" required></select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Fasilitas Utama (pisahkan dengan koma)
+            <input type="text" id="fFasilitas" placeholder="Toilet, Wifi, Parkir, Musala" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Link Foto
+            <input type="url" id="fFoto" placeholder="https://..." />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="btnCancel">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== DETAIL MODAL ===== -->
+  <div class="modal-backdrop" id="detailBackdrop">
+    <div class="modal modal-detail" role="dialog" aria-modal="true">
+      <button class="modal-close" id="detailClose">&times;</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
